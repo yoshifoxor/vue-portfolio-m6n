@@ -17,10 +17,22 @@
         </div>
       </div>
     </div>
+    <Pagination :numberPages="numberPages" />
   </div>
 </template>
 <script setup>
+const blogsPerPage = 5;
+
 const { data } = await useAsyncData('blogQuery', () =>
-  queryContent('/blog').sort({ id: -1 }).find()
+  queryContent('/blog').sort({ id: -1 }).limit(blogsPerPage).find()
 );
+
+const allBlogs = await queryContent('/blog').find();
+
+const numberPages = Math.ceil(allBlogs.length / blogsPerPage);
+
+useHead({
+  title: 'ブログ',
+  meta: [{ name: 'description', content: 'ブログページです' }],
+});
 </script>
